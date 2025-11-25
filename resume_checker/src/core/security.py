@@ -8,7 +8,9 @@ from src.db.session import get_db
 from src.models.models import User
 from src.core.config import settings
 
-
+# TODO: КРИТИЧНО! MD5 устарел и небезопасен - легко взламывается!
+# Замените на: pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# См. REVIEW.md секция "Критические проблемы" пункт 1
 pwd_context = CryptContext(schemes=["md5_crypt"], deprecated="auto")
 security = HTTPBearer()
 

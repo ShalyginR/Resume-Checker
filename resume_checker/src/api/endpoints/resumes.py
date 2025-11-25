@@ -15,11 +15,15 @@ async def create_resume(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    print(f" Загружаем файл: {file.filename}")  # ← Добавь эту строку
+    # TODO: Заменить print() на logging.logger
+    print(f" Загружаем файл: {file.filename}")
     
+    # TODO: КРИТИЧНО! Отсутствует обработка ошибок и валидация файла
+    # Нужно: проверка размера, типа, encoding
+    # См. REVIEW.md секция "Критические проблемы" пункт 5
     # Читаем содержимое файла
     content = await file.read()
-    content_text = content.decode('utf-8')
+    content_text = content.decode('utf-8')  # Может упасть с UnicodeDecodeError!
     
     print(f" Содержимое файла: {content_text[:100]}...")  # ← И эту
     
