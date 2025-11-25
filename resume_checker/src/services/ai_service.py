@@ -1,10 +1,14 @@
 from typing import Tuple
 import random
 
+# TODO: КРИТИЧНО! Это заглушка с random.randint() - не для production!
+# Для реального проекта нужна интеграция с OpenAI API
+# См. REVIEW.md секция "Критические проблемы" пункт 6
 def analyze_resume_match(resume_text: str, vacancy_description: str, vacancy_requirements: str) -> Tuple[float, str]:
     """
     Заглушка для анализа резюме - возвращает реалистичный процент
     """
+    # TODO: Заменить print() на logging
     print(f" Анализируем резюме: {len(resume_text)} символов")
     
    
